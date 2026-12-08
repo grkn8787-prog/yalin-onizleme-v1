@@ -79,6 +79,14 @@
       radial-gradient(500px 300px at 0% 100%, rgba(110,130,255,.25), transparent 65%),
       #252963; }
   @media (prefers-reduced-motion: reduce) { .isik-cizgi, .isik-nokta { animation:none; opacity:.5; } .isik-cizgi { left:10%; } .kart-isik { transition:none; } html { scroll-behavior:auto; } }
+  /* Dokunma alanları (Android/Honor kontrolü sonrası) */
+  .ust-serit a { min-height:44px; display:inline-flex; align-items:center; }
+  footer li a { display:inline-flex; align-items:center; min-height:44px; }
+  footer li a[href^=mailto] { word-break:break-all; }
+  details { padding:0 !important; }
+  details > summary { padding:1.25rem; min-height:56px; }
+  details > p { padding:0 1.25rem 1.25rem; margin-top:0 !important; }
+  @media (max-width: 1023px) { .nav-linkler { max-height:calc(100dvh - 130px); overflow-y:auto; overscroll-behavior:contain; } }
 </style>
 </head>
 <body>
@@ -86,7 +94,7 @@
 <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[999] focus:bg-white focus:px-4 focus:py-2 focus:rounded-full">İçeriğe geç</a>
 
 <!-- ÜST ŞERİT -->
-<div class="bg-[#14193d] text-white text-sm">
+<div class="ust-serit bg-[#14193d] text-white text-sm">
   <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-2">
     <p class="hidden sm:block">Yardıma mı ihtiyacınız var? Gece de ulaşılır.</p>
     <div class="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
@@ -139,7 +147,7 @@
   </div>
   <div class="relative z-10 mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-16">
     <div>
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2 text-sm font-bold text-[#ffb25e]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Taahhüt yok · Kota yok</p>
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-[#ffb25e]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Taahhüt yok · Kota yok</p>
       <h1 class="text-[2.5rem] sm:text-[3.25rem] lg:text-[3.75rem]">Taahhütsüz fiber ve altyapısız internet</h1>
       <p class="mt-5 max-w-[34rem] text-md text-white/85">Doğanhisar, Çandarlı ve Uşak'ta evinize internet. Adresinizi yazın, hangi hızda internet alabileceğinizi hemen bakalım.</p>
       <form class="mt-7 flex max-w-[34rem] flex-col gap-3 rounded-[28px] bg-white p-3 sm:flex-row" action="#" onsubmit="return false">
