@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yalın Telekom | Taahhütsüz fiber ve altyapısız internet</title>
+<meta name="description" content="Doğanhisar, Çandarlı ve Uşak'ta taahhütsüz fiber ve altyapısız internet. Adresinizi sorgulayın, sizi arayalım." />
+<link rel="stylesheet" href="site.css" />
+<style>
+  /* ÖNİZLEME v2 · koyu, ışıklı, fotoğraflı düzen. Canlı siteye yüklenmedi. */
+  @font-face { font-family: "Okuma"; src: url("assets/SourceSans3-tr.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+  :root { --lacivert:#252963; --koyu:#0f1331; --turuncu:#f48620; --acik:#f5f6fa; --lavanta:#eef0ff; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Okuma", system-ui, "Segoe UI", Arial, sans-serif; color:#14193d; background:#fff; line-height:1.5; }
+  h1,h2,h3 { font-weight:700; line-height:1.12; letter-spacing:-0.015em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font-weight:700; border-radius:999px; padding:.85rem 1.6rem; font-size:1rem; line-height:1; min-height:48px; white-space:nowrap; transition:background .15s, box-shadow .15s, color .15s, border-color .15s; }
+  .btn-turuncu { background:var(--turuncu); color:#14193d; }
+  .btn-turuncu:hover { background:#ff9a3d; box-shadow:0 0 0 4px rgba(244,134,32,.25), 0 8px 26px rgba(244,134,32,.5); }
+  .btn-cam { background:rgba(255,255,255,.10); color:#fff; border:1.5px solid rgba(255,255,255,.45); backdrop-filter:blur(6px); }
+  .btn-cam:hover { background:#fff; color:var(--lacivert); }
+  .btn-koyu { background:var(--lacivert); color:#fff; }
+  .btn-koyu:hover { background:#1a1d4d; box-shadow:0 8px 22px rgba(37,41,99,.4); }
+  .btn-cizgi { border:2px solid var(--lacivert); color:var(--lacivert); background:transparent; }
+  .btn-cizgi:hover { background:var(--lacivert); color:#fff; }
+  .btn-wa { background:#157a3c; color:#fff; } .btn-wa:hover { background:#10632f; }
+  a:focus-visible, button:focus-visible, label:focus-visible, summary:focus-visible, input:focus-visible { outline:3px solid #ffb25e; outline-offset:2px; }
+
+  /* Menü */
+  .nav-item { position:relative; }
+  .mega { display:none; position:absolute; left:0; top:100%; width:min(640px,92vw); background:#fff; color:#14193d; border-radius:24px; box-shadow:0 24px 70px rgba(5,8,30,.45); padding:1rem; z-index:60; }
+  .nav-item:hover .mega, .nav-item:focus-within .mega { display:grid; grid-template-columns:repeat(2,1fr); gap:.25rem; }
+  #menu-ac { position:absolute; opacity:0; pointer-events:none; }
+  @media (max-width:1023px){
+    .nav-linkler { display:none; position:absolute; left:12px; right:12px; top:100%; margin-top:8px; background:#14193d; border-radius:24px; padding:1rem 1.25rem 1.5rem; box-shadow:0 24px 60px rgba(0,0,0,.5); max-height:calc(100dvh - 120px); overflow-y:auto; }
+    #menu-ac:checked ~ .nav-linkler { display:block; }
+    .mega { position:static; width:auto; box-shadow:none; background:transparent; color:#fff; padding:0 0 .25rem .75rem; display:grid; grid-template-columns:1fr; }
+    .nav-item .mega { display:grid; }
+  }
+
+  /* Sekmeler (JS'siz) */
+  .sekme-radyo { position:absolute; opacity:0; pointer-events:none; }
+  .panel { display:none; }
+  #tarife-f:checked ~ .tarife-paneller #tp-f, #tarife-v:checked ~ .tarife-paneller #tp-v, #tarife-k:checked ~ .tarife-paneller #tp-k { display:grid; }
+  #tarife-f:checked ~ .tarife-sekmeler label[for=tarife-f], #tarife-v:checked ~ .tarife-sekmeler label[for=tarife-v], #tarife-k:checked ~ .tarife-sekmeler label[for=tarife-k] { color:var(--lacivert); border-bottom-color:var(--turuncu); }
+  .sekme-etiket { cursor:pointer; padding:.9rem 1.2rem; font-weight:700; min-height:48px; display:inline-flex; align-items:center; color:#5a5d79; border-bottom:3px solid transparent; }
+  .sekme-radyo:focus-visible ~ .tarife-sekmeler { outline:3px solid #ffb25e; outline-offset:2px; }
+  details > summary { list-style:none; cursor:pointer; padding:1.25rem; min-height:56px; }
+  details > summary::-webkit-details-marker { display:none; }
+  details > p { padding:0 1.25rem 1.25rem; }
+  details[open] .soru-ok { transform:rotate(180deg); }
+
+  /* Işıklar */
+  .hero { background:#0f1331; }
+  .hero-foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right center; }
+  .hero-perde { position:absolute; inset:0; background:
+      linear-gradient(90deg, rgba(10,13,43,.88) 0%, rgba(10,13,43,.55) 42%, rgba(10,13,43,0) 75%),
+      radial-gradient(800px 460px at 90% 0%, rgba(244,134,32,.22), transparent 62%); }
+  .neon { color:rgba(255,255,255,.06); -webkit-text-stroke:2px #ffe3bf; text-shadow:0 0 10px #ffb25e, 0 0 26px #f48620, 0 0 56px rgba(244,134,32,.7); }
+  @media (max-width:640px){ .neon { -webkit-text-stroke:1.5px #ffe3bf; } }
+  .isik-katman { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .isik-cizgi { position:absolute; height:2px; width:46%; border-radius:2px; transform:rotate(-12deg); background:linear-gradient(90deg, transparent, #ffb25e 50%, transparent); box-shadow:0 0 16px 3px rgba(244,134,32,.6); opacity:0; animation:isik-kos 8s linear infinite; }
+  .isik-cizgi.mavi { background:linear-gradient(90deg, transparent, #9db8ff 50%, transparent); box-shadow:0 0 16px 3px rgba(120,150,255,.65); }
+  .isik-cizgi.c1 { top:62%; left:-50%; } .isik-cizgi.c2 { top:74%; left:-50%; animation-delay:2.6s; animation-duration:10s; } .isik-cizgi.c3 { top:84%; left:-50%; animation-delay:5s; animation-duration:9s; } .isik-cizgi.c4 { top:52%; left:-50%; animation-delay:6.5s; animation-duration:11s; }
+  @keyframes isik-kos { 0% { transform:translateX(0) rotate(-12deg); opacity:0; } 12% { opacity:.95; } 80% { opacity:.85; } 100% { transform:translateX(330%) rotate(-12deg); opacity:0; } }
+  .isik-nokta { position:absolute; width:8px; height:8px; border-radius:50%; background:#ffd29a; box-shadow:0 0 14px 5px rgba(255,178,94,.8); animation:isik-yan 3.4s ease-in-out infinite; }
+  .isik-nokta.mavi { background:#cfdcff; box-shadow:0 0 14px 5px rgba(130,160,255,.85); }
+  @keyframes isik-yan { 0%,100% { opacity:.25; transform:scale(.8); } 50% { opacity:1; transform:scale(1.25); } }
+  .fiyat-kutu { background:rgba(20,10,60,.55); border:1px solid rgba(255,178,94,.65); border-radius:16px; backdrop-filter:blur(8px); box-shadow:0 0 26px rgba(244,134,32,.28); }
+  .adres-kutu { background:#fff; border-radius:999px; border:3px solid #ffd7ad; box-shadow:0 0 0 6px rgba(244,134,32,.12), 0 20px 50px rgba(37,41,99,.15); }
+  .kart-ince { border:1px solid #dfe1f5; border-radius:20px; background:#fff; transition:box-shadow .2s, transform .2s; }
+  .kart-ince:hover { transform:translateY(-4px); box-shadow:0 0 0 2px #ffb25e, 0 16px 40px rgba(244,134,32,.22); }
+  .simge-cizgi { color:var(--lacivert); }
+  .panel-lavanta { background:linear-gradient(135deg,#eef0ff 0%,#f7f4ff 55%,#fff3e6 100%); border:1px solid #dfe1f5; border-radius:32px; }
+  .banner-adres { background:
+      radial-gradient(500px 260px at 95% 0%, rgba(244,134,32,.25), transparent 65%),
+      radial-gradient(500px 260px at 0% 100%, rgba(110,130,255,.25), transparent 65%),
+      linear-gradient(135deg,#14193d,#252963); }
+  #cerez { position:absolute; opacity:0; pointer-events:none; }
+  #cerez:checked ~ .cerez-kutu { display:none; }
+  @media (prefers-reduced-motion: reduce){ .isik-cizgi,.isik-nokta { animation:none; opacity:.5; } .isik-cizgi { left:10%; } .kart-ince { transition:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[999] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">İçeriğe geç</a>
+
+<!-- ÜST + HERO -->
+<section class="hero relative overflow-hidden text-white" id="ust">
+  <img src="assets/hiz-isik.svg" alt="" width="1920" height="900" class="hero-foto" fetchpriority="high" />
+  <div class="hero-perde" aria-hidden="true"></div>
+  <div class="isik-katman" aria-hidden="true">
+    <span class="isik-cizgi c1"></span><span class="isik-cizgi mavi c2"></span><span class="isik-cizgi c3"></span><span class="isik-cizgi mavi c4"></span>
+    <span class="isik-nokta" style="left:6%;top:30%"></span><span class="isik-nokta mavi" style="left:44%;top:16%;animation-delay:.9s"></span>
+    <span class="isik-nokta" style="left:58%;top:78%;animation-delay:1.7s"></span><span class="isik-nokta mavi" style="left:93%;top:46%;animation-delay:2.4s"></span>
+    <span class="isik-nokta" style="left:24%;top:88%;animation-delay:3s"></span>
+  </div>
+
+  <div class="relative z-20 border-b border-white/10 text-sm">
+    <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-1">
+      <p class="hidden text-white/70 sm:block">Gece de ulaşılır · sanal santral her çağrıyı kaydeder</p>
+      <a href="tel:+908508404268" class="ml-auto inline-flex min-h-[44px] items-center gap-2 font-bold hover:text-[#ffb25e]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 0850 840 42 68</a>
+    </div>
+  </div>
+
+  <header class="relative z-30">
+    <nav class="relative mx-auto flex max-w-[1280px] items-center gap-4 px-5 py-4" aria-label="Ana menü">
+      <a href="#" aria-label="Yalın Telekom ana sayfa" class="shrink-0"><img src="assets/logo-beyaz.png" alt="Yalın Telekom" width="480" height="131" class="h-10 w-auto" /></a>
+      <input type="checkbox" id="menu-ac" aria-label="Menüyü aç" />
+      <label for="menu-ac" class="ml-auto inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/50 lg:hidden" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></label>
+      <ul class="nav-linkler m-0 list-none items-center gap-1 p-0 lg:ml-8 lg:flex lg:flex-1">
+        <li class="nav-item"><button type="button" class="inline-flex min-h-[48px] items-center gap-1 rounded-full px-4 font-bold hover:bg-white/10" aria-haspopup="true">Tarifeler <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega">
+            <a href="#tarifeler" class="rounded-2xl p-4 hover:bg-[#eef0ff] lg:hover:text-[#252963]"><span class="flex items-center gap-2 font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Fiber</span><span class="mt-1 block text-sm opacity-75">Kendi fiber ağımızda, taahhütsüz.</span></a>
+            <a href="#tarifeler" class="rounded-2xl p-4 hover:bg-[#eef0ff] lg:hover:text-[#252963]"><span class="flex items-center gap-2 font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/><path d="M3 5V3"/><path d="M7 5V3"/><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2"/><path d="M21 21v-2"/><path d="M22 19h-6v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2Z"/></svg> VDSL</span><span class="mt-1 block text-sm opacity-75">Telefon hattınızdan yüksek hız.</span></a>
+            <a href="#tarifeler" class="rounded-2xl p-4 hover:bg-[#eef0ff] lg:hover:text-[#252963]"><span class="flex items-center gap-2 font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg> Altyapısız İnternet</span><span class="mt-1 block text-sm opacity-75">Hat ve kablo beklemeden.</span></a>
+            <a href="#adres" class="rounded-2xl p-4 hover:bg-[#eef0ff] lg:hover:text-[#252963]"><span class="flex items-center gap-2 font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Altyapı Sorgulama</span><span class="mt-1 block text-sm opacity-75">Adresinizde ne var, bakalım.</span></a>
+          </div></li>
+        <li><a href="#ara" class="inline-flex min-h-[48px] items-center rounded-full px-4 font-bold hover:bg-white/10">Hemen Başvur</a></li>
+        <li><a href="#adres" class="inline-flex min-h-[48px] items-center rounded-full px-4 font-bold hover:bg-white/10">Altyapı Sorgula</a></li>
+        <li><a href="#" class="inline-flex min-h-[48px] items-center rounded-full px-4 font-bold hover:bg-white/10">Hız Testi</a></li>
+        <li><a href="#sss" class="inline-flex min-h-[48px] items-center rounded-full px-4 font-bold hover:bg-white/10">Yardım</a></li>
+        <li class="mt-3 lg:ml-auto lg:mt-0"><a href="#" class="btn btn-cam w-full lg:w-auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Online İşlemler</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="relative z-10 mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-20 pt-10 lg:grid-cols-[1.1fr_.9fr] lg:pb-28 lg:pt-16" id="icerik">
+    <div>
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#ffb25e]/50 bg-white/10 px-4 py-2 text-sm font-bold text-[#ffd29a]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Taahhüt yok · Kota yok</p>
+      <h1 class="text-[2.6rem] sm:text-[3.4rem] lg:text-[4.1rem]">Taahhütsüz <span class="neon">fiber</span> ve altyapısız internet</h1>
+      <p class="mt-5 max-w-[32rem] text-md text-white/85">Doğanhisar, Çandarlı ve Uşak'ta evinize internet. Adresinizi yazın, hangi hızda internet alabileceğinizi birlikte bakalım.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#ara" class="btn btn-cam"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Sizi Arayalım</a>
+        <a href="#ara" class="btn btn-turuncu">Hemen Başvur <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="lg:justify-self-end">
+      <p class="mb-3 text-lg font-bold">Doğanhisar fiber, 100 Mbps</p>
+      <div class="grid max-w-[27rem] grid-cols-2 gap-3">
+        <div class="fiyat-kutu p-4"><span class="block text-sm text-white/80">İlk ay</span><span class="text-xl font-bold">400 <span class="text-md">TL/ay</span></span></div>
+        <div class="fiyat-kutu p-4"><span class="block text-sm text-white/80">Sonraki 11 ay</span><span class="text-xl font-bold">600 <span class="text-md">TL/ay</span></span></div>
+      </div>
+      <p class="mb-3 mt-6 text-lg font-bold">Çandarlı fiber, 100 Mbps</p>
+      <div class="grid max-w-[27rem] grid-cols-2 gap-3">
+        <div class="fiyat-kutu p-4"><span class="block text-sm text-white/80">Aylık</span><span class="text-xl font-bold">600 <span class="text-md">TL/ay</span></span></div>
+        <div class="fiyat-kutu flex items-center p-4 text-sm text-white/85">Ücretsiz kurulum · vergiler dahil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ADRES SORGULAMA -->
+<section id="adres" class="mx-auto max-w-[1280px] px-5 pt-14">
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
+    <div class="min-w-0">
+      <h2 class="text-2xl sm:text-[2.5rem]">Adresinizi yazın, <span class="text-[#c2570c]">internetinizi</span> görün</h2>
+      <p class="mt-3 text-md text-[#5a5d79]">Adresinize özel altyapıyı ve alabileceğiniz hızı hemen söyleyelim.</p>
+    </div>
+    <div class="min-w-0">
+      <form class="adres-kutu flex items-center gap-1 p-2 pl-4" action="#" onsubmit="return false">
+        <span class="text-[#252963]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <label for="adres-gir" class="sr-only">Adresiniz</label>
+        <input id="adres-gir" type="text" placeholder="Mahalle ve sokak adınızı yazın" class="min-h-[52px] min-w-0 flex-1 bg-transparent px-2 text-base" />
+        <button type="submit" class="btn btn-koyu">Sorgula</button>
+      </form>
+      <p class="mt-3 text-center text-sm text-[#5a5d79]">Bilgileriniz yalnızca altyapı sorgulama için kullanılır. Bulamazsak <a href="#ara" class="font-bold text-[#252963] underline">sizi biz arayalım</a>.</p>
+    </div>
+  </div>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="kart-ince p-5"><span class="simge-cizgi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg></span><h3 class="mt-4 text-md text-[#252963]">Sınırsız, kotasız</h3><span class="mb-2 mt-2 block h-[3px] w-8 rounded bg-[#f48620]"></span><p class="text-sm text-[#5a5d79]">Kota ve adil kullanım sınırı yok.</p></div>
+    <div class="kart-ince p-5"><span class="simge-cizgi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="mt-4 text-md text-[#252963]">Taahhütsüz</h3><span class="mb-2 mt-2 block h-[3px] w-8 rounded bg-[#f48620]"></span><p class="text-sm text-[#5a5d79]">İstediğiniz zaman ayrılırsınız.</p></div>
+    <div class="kart-ince p-5"><span class="simge-cizgi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><h3 class="mt-4 text-md text-[#252963]">Ücretsiz kurulum</h3><span class="mb-2 mt-2 block h-[3px] w-8 rounded bg-[#f48620]"></span><p class="text-sm text-[#5a5d79]">Kendi fiber ağımızda kurulum ücretsiz.</p></div>
+    <div class="kart-ince p-5"><span class="simge-cizgi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><h3 class="mt-4 text-md text-[#252963]">Gece de ulaşılır</h3><span class="mb-2 mt-2 block h-[3px] w-8 rounded bg-[#f48620]"></span><p class="text-sm text-[#5a5d79]">Sanal santral çağrınızı kaydeder.</p></div>
+    <div class="kart-ince p-5"><span class="simge-cizgi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h3 class="mt-4 text-md text-[#252963]">Önce sorgulayın</h3><span class="mb-2 mt-2 block h-[3px] w-8 rounded bg-[#f48620]"></span><p class="text-sm text-[#5a5d79]">Başvurmadan hızınızı öğrenin.</p></div>
+  </div>
+</section>
+
+<!-- ÖNE ÇIKAN PAKET -->
+<section id="tarifeler" class="mx-auto max-w-[1280px] px-5 py-16">
+  <div class="panel-lavanta grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr]">
+    <div>
+      <h2 class="text-2xl sm:text-[2.75rem]">Doğanhisar'da 100 Mbps fiber, ilk ay 400 TL</h2>
+      <p class="mt-4 text-md text-[#5a5d79]">Kendi fiber ağımızda taahhütsüz, sınırsız ve kotasız internet. Kurulum ücretsiz.</p>
+      <ul class="mt-6 grid gap-4">
+        <li class="flex gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#252963]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span><span class="block font-bold">100 Mbps'e kadar hız</span><span class="text-sm text-[#5a5d79]">Altyapının desteklediği hıza kadar.</span></span></li>
+        <li class="flex gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#252963]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="block font-bold">Taahhüt yok</span><span class="text-sm text-[#5a5d79]">Sizi tutan bir sözleşme süresi yok.</span></span></li>
+        <li class="flex gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#252963]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg></span><span><span class="block font-bold">Sınırsız, kotasız</span><span class="text-sm text-[#5a5d79]">Ay sonunda sürpriz yok.</span></span></li>
+        <li class="flex gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#252963]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg></span><span><span class="block font-bold">Kolay başvuru</span><span class="text-sm text-[#5a5d79]">Telefonunuzu bırakın, sizi arayalım.</span></span></li>
+      </ul>
+    </div>
+    <div class="rounded-[24px] bg-white p-6 shadow-[0_20px_60px_rgba(37,41,99,.15)]">
+      <div class="flex flex-wrap gap-2"><span class="rounded-full bg-[#252963] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Fiber internet</span><span class="rounded-full bg-[#f48620] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#14193d]">Doğanhisar</span></div>
+      <p class="mt-4 text-sm text-[#5a5d79]">Kendi fiber ağımız · taahhütsüz</p>
+      <p class="mt-1 flex items-end gap-2"><span class="text-[4rem] font-bold leading-none text-[#252963]">100</span><span class="pb-2 font-bold text-[#252963]">Mbps</span></p>
+      <div class="mt-4 grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-sm text-[#5a5d79]">İlk ay</span><span class="text-lg font-bold text-[#252963]">400 TL</span></div>
+        <div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-sm text-[#5a5d79]">Sonraki 11 ay, aylık</span><span class="text-lg font-bold text-[#252963]">600 TL</span></div>
+      </div>
+      <p class="mt-3 text-xs text-[#5a5d79]">Belirtilen ücretlere vergiler dahildir.</p>
+      <div class="mt-5 grid gap-2 sm:grid-cols-2"><a href="#ara" class="btn btn-turuncu">Başvur</a><a href="https://wa.me/905320579599" class="btn btn-wa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg> WhatsApp</a></div>
+    </div>
+  </div>
+
+  <!-- TÜM PAKETLER -->
+  <h2 class="mb-4 mt-16 text-2xl sm:text-[2.25rem]">Tüm paketler</h2>
+  <div class="relative">
+    <input type="radio" class="sekme-radyo" name="tarife" id="tarife-f" checked />
+    <input type="radio" class="sekme-radyo" name="tarife" id="tarife-v" />
+    <input type="radio" class="sekme-radyo" name="tarife" id="tarife-k" />
+    <div class="tarife-sekmeler mb-6 flex flex-wrap border-b border-[#dfe1f5]" aria-label="Tarife türü">
+      <label class="sekme-etiket" for="tarife-f">Fiber</label><label class="sekme-etiket" for="tarife-v">VDSL</label><label class="sekme-etiket" for="tarife-k">Altyapısız İnternet</label>
+    </div>
+    <div class="tarife-paneller">
+      <div class="panel gap-5 sm:grid-cols-2 lg:grid-cols-4" id="tp-f">
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#252963] px-3 py-1 text-xs font-bold uppercase text-white">Doğanhisar</span><h3 class="mt-3 text-xl text-[#252963]">100 Mbps</h3><div class="mt-3 grid grid-cols-2 gap-2"><div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">İlk ay</span><b class="text-md text-[#252963]">400 TL</b></div><div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Sonraki 11 ay</span><b class="text-md text-[#252963]">600 TL</b></div></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz · ücretsiz kurulum</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#252963] px-3 py-1 text-xs font-bold uppercase text-white">Doğanhisar</span><h3 class="mt-3 text-xl text-[#252963]">500 Mbps</h3><div class="mt-3 grid grid-cols-2 gap-2"><div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">İlk ay</span><b class="text-md text-[#252963]">500 TL</b></div><div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Sonraki 11 ay</span><b class="text-md text-[#252963]">800 TL</b></div></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz · ücretsiz kurulum</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#252963] px-3 py-1 text-xs font-bold uppercase text-white">Doğanhisar</span><h3 class="mt-3 text-xl text-[#252963]">1000 Mbps</h3><div class="mt-3 grid grid-cols-2 gap-2"><div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">İlk ay</span><b class="text-md text-[#252963]">600 TL</b></div><div class="rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Sonraki 11 ay</span><b class="text-md text-[#252963]">1.000 TL</b></div></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz · ücretsiz kurulum</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#252963] px-3 py-1 text-xs font-bold uppercase text-white">Çandarlı</span><h3 class="mt-3 text-xl text-[#252963]">100 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">600 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz · ücretsiz kurulum</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+      </div>
+      <div class="panel gap-5 sm:grid-cols-2 lg:grid-cols-4" id="tp-v">
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#e8e9ed] px-3 py-1 text-xs font-bold uppercase text-[#252963]">Telefon hattı</span><h3 class="mt-3 text-xl text-[#252963]">24 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">850 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz, kotasız</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#e8e9ed] px-3 py-1 text-xs font-bold uppercase text-[#252963]">Telefon hattı</span><h3 class="mt-3 text-xl text-[#252963]">35 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">850 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz, kotasız</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#e8e9ed] px-3 py-1 text-xs font-bold uppercase text-[#252963]">Telefon hattı</span><h3 class="mt-3 text-xl text-[#252963]">50 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">850 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz, kotasız</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#e8e9ed] px-3 py-1 text-xs font-bold uppercase text-[#252963]">Telefon hattı</span><h3 class="mt-3 text-xl text-[#252963]">100 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">850 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#1faa59]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Taahhütsüz, kotasız</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+      </div>
+      <div class="panel gap-5 sm:grid-cols-2 lg:grid-cols-4" id="tp-k">
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#e8e9ed] px-3 py-1 text-xs font-bold uppercase text-[#252963]">Hat ve kablo gerekmez</span><h3 class="mt-3 text-xl text-[#252963]">35 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">450 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#f48620]" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Kurulum ücreti ayrıdır; tutar kurulumdan önce söylenir</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+        <article class="kart-ince p-5"><span class="rounded-full bg-[#e8e9ed] px-3 py-1 text-xs font-bold uppercase text-[#252963]">Hat ve kablo gerekmez</span><h3 class="mt-3 text-xl text-[#252963]">50 Mbps</h3><div class="mt-3 rounded-2xl bg-[#f5f6fa] p-3"><span class="block text-xs text-[#5a5d79]">Aylık</span><b class="text-md text-[#252963]">500 TL</b></div><p class="mt-3 flex gap-2 text-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-1 shrink-0 text-[#f48620]" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Kurulum ücreti ayrıdır; tutar kurulumdan önce söylenir</p><a href="#ara" class="btn btn-turuncu mt-4 w-full">Paketi Seç</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOTOĞRAFLI KARTLAR -->
+<section class="mx-auto max-w-[1280px] px-5 pb-16">
+  <h2 class="mb-8 text-center text-2xl sm:text-[2.5rem]">Evinize internet, bu kadar yalın</h2>
+  <div class="grid gap-6 md:grid-cols-3">
+    <article class="kart-ince overflow-hidden"><img src="assets/kart-pencere.webp" alt="" width="900" height="600" loading="lazy" class="h-[210px] w-full object-cover" /><div class="p-6"><h3 class="text-lg text-[#252963]">Kendi fiber ağımız, kendi ekibimiz</h3><p class="mt-2 text-base text-[#5a5d79]">Doğanhisar'da fiber ağı biz kurduk, biz işletiyoruz. Sorun olunca muhatabınız bellidir.</p></div></article>
+    <article class="kart-ince overflow-hidden"><img src="assets/kart-cay.webp" alt="" width="900" height="600" loading="lazy" class="h-[210px] w-full object-cover" /><div class="p-6"><h3 class="text-lg text-[#252963]">Başvuru bir çay molası kadar kısa</h3><p class="mt-2 text-base text-[#5a5d79]">Telefonunuzu bırakın, ekibimiz sizi arasın. Kurulum gününü birlikte belirleriz.</p></div></article>
+    <article class="kart-ince overflow-hidden"><img src="assets/kart-kale.webp" alt="" width="900" height="600" loading="lazy" class="h-[210px] w-full object-cover" /><div class="p-6"><h3 class="text-lg text-[#252963]">Çandarlı'da fiber internet</h3><p class="mt-2 text-base text-[#5a5d79]">Çandarlı'da 100 Mbps fiber aylık 600 TL. Adresinizi yazın, fiber var mı bakalım.</p></div></article>
+  </div>
+</section>
+
+<!-- ALTYAPI BANNER -->
+<section class="mx-auto max-w-[1280px] px-5 pb-16">
+  <div class="banner-adres relative overflow-hidden rounded-[32px] px-6 py-10 text-white sm:px-12">
+    <div class="isik-katman" aria-hidden="true"><span class="isik-cizgi c1"></span><span class="isik-cizgi mavi c3"></span><span class="isik-nokta" style="left:70%;top:30%"></span><span class="isik-nokta mavi" style="left:88%;top:70%;animation-delay:1.4s"></span></div>
+    <div class="relative z-10 flex flex-wrap items-center justify-between gap-6">
+      <div class="max-w-[38rem]"><h2 class="text-2xl sm:text-[2.25rem]">Altyapınızın uygunluğunu kontrol edin</h2><p class="mt-3 text-md text-white/80">Adresinizde fiber, VDSL ya da altyapısız internet seçeneklerinden hangisi var, ekibimiz bakıp size söylesin.</p></div>
+      <a href="#adres" class="btn btn-turuncu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Altyapı Sorgula</a>
+    </div>
+  </div>
+</section>
+
+<!-- BENİ ARAYIN -->
+<section id="ara" class="mx-auto max-w-[1280px] px-5 pb-16">
+  <div class="panel-lavanta grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_1fr]">
+    <div>
+      <h2 class="text-2xl sm:text-[2.5rem]">Sizi arayalım</h2>
+      <p class="mt-3 text-md text-[#5a5d79]">Adınızı ve telefonunuzu bırakın. Ekibimiz mesai saatinde sizi arayıp adresinize uygun paketi anlatsın.</p>
+      <ol class="mt-6 grid gap-3">
+        <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#f48620] font-bold">1</span> Formu doldurun</li>
+        <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#f48620] font-bold">2</span> Biz sizi arayalım</li>
+        <li class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#f48620] font-bold">3</span> Kurulum gününü birlikte belirleyelim</li>
+      </ol>
+      <p class="mt-6 text-sm text-[#5a5d79]">Acil mi? <a href="tel:+908508404268" class="font-bold text-[#252963] underline">0850 840 42 68</a> ya da <a href="https://wa.me/905331593564" class="font-bold text-[#252963] underline">WhatsApp</a>.</p>
+    </div>
+    <form class="rounded-[24px] bg-white p-6 shadow-[0_20px_60px_rgba(37,41,99,.12)]" action="#" onsubmit="return false">
+      <label for="ad" class="block text-sm font-bold">Ad soyad</label>
+      <input id="ad" type="text" autocomplete="name" class="mt-1 min-h-[52px] w-full rounded-2xl border-2 border-[#dfe1f5] px-4 text-base" />
+      <label for="tel" class="mt-4 block text-sm font-bold">Telefon</label>
+      <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05__ ___ __ __" class="mt-1 min-h-[52px] w-full rounded-2xl border-2 border-[#dfe1f5] px-4 text-base" />
+      <label for="mah" class="mt-4 block text-sm font-bold">Mahalle (isteğe bağlı)</label>
+      <input id="mah" type="text" class="mt-1 min-h-[52px] w-full rounded-2xl border-2 border-[#dfe1f5] px-4 text-base" />
+      <label class="mt-4 flex items-start gap-3 text-sm text-[#5a5d79]"><input type="checkbox" class="mt-1 h-5 w-5 shrink-0" /> <span>Bilgilerimin beni aramak için kullanılmasını kabul ediyorum. <a href="#" class="font-bold text-[#252963] underline">KVKK aydınlatma metni</a></span></label>
+      <button type="submit" class="btn btn-turuncu mt-5 w-full">Beni Arayın</button>
+    </form>
+  </div>
+</section>
+
+<!-- SSS -->
+<section id="sss" class="mx-auto max-w-[900px] px-5 pb-16">
+  <h2 class="mb-6 text-2xl sm:text-[2.5rem]">Sık sorulan sorular</h2>
+  <div class="grid gap-3">
+    <details class="kart-ince open:bg-[#f5f6fa]"><summary class="flex items-center justify-between gap-4 text-md font-bold text-[#252963]">İnterneti nasıl başlatırım? <span class="soru-ok shrink-0 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-base text-[#5a5d79]">Adresinizi sorgulayın ya da formu doldurun. Başvurunuz e-Devlet ile onaylanır, ekibimiz sizi arar.</p></details>
+    <details class="kart-ince open:bg-[#f5f6fa]"><summary class="flex items-center justify-between gap-4 text-md font-bold text-[#252963]">Taahhüt var mı? <span class="soru-ok shrink-0 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-base text-[#5a5d79]">Hayır. Paketlerimiz taahhütsüzdür.</p></details>
+    <details class="kart-ince open:bg-[#f5f6fa]"><summary class="flex items-center justify-between gap-4 text-md font-bold text-[#252963]">Kota ya da adil kullanım sınırı var mı? <span class="soru-ok shrink-0 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-base text-[#5a5d79]">Hayır. Paketlerimiz sınırsız ve kotasızdır.</p></details>
+    <details class="kart-ince open:bg-[#f5f6fa]"><summary class="flex items-center justify-between gap-4 text-md font-bold text-[#252963]">Kurulum ne kadar sürer, ücreti var mı? <span class="soru-ok shrink-0 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-base text-[#5a5d79]">Başvurunuzdan sonra ekibimiz sizi arar ve kurulum gününü birlikte belirleriz. Kendi fiber ağımızda kurulum ücretsizdir. Altyapısız internette kurulum ücretlidir; tutarı kurulumdan önce söyleriz.</p></details>
+    <details class="kart-ince open:bg-[#f5f6fa]"><summary class="flex items-center justify-between gap-4 text-md font-bold text-[#252963]">Gece ya da hafta sonu arasam ne olur? <span class="soru-ok shrink-0 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-base text-[#5a5d79]">Sanal santralimiz çağrınızı karşılar ve talebinizi kaydeder. Mesai saatinde size dönüş yapılır.</p></details>
+  </div>
+</section>
+</main>
+
+<!-- ALT BİLGİ -->
+<footer class="bg-[#0f1331] text-white/80">
+  <div class="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 lg:grid-cols-[1.2fr_2fr]">
+    <div>
+      <img src="assets/logo-beyaz.png" alt="Yalın Telekom" width="480" height="131" class="h-10 w-auto" />
+      <p class="mt-5 text-lg text-white">Müşteri Hizmetleri</p>
+      <p class="text-xl font-bold text-white"><a href="tel:+908508404268">0850 840 42 68</a></p>
+      <p class="text-md"><a href="tel:+908006060109">0800 606 01 09</a></p>
+      <a href="#ara" class="btn btn-cam mt-5">Sizi Arayalım</a>
+    </div>
+    <div class="grid gap-8 sm:grid-cols-3">
+      <div><h3 class="mb-3 text-md text-white">Hizmetler</h3><ul class="grid gap-1 text-sm"><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#tarifeler">Fiber internet</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#tarifeler">VDSL</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#tarifeler">Altyapısız internet</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#adres">Altyapı sorgula</a></li></ul></div>
+      <div><h3 class="mb-3 text-md text-white">Yardım</h3><ul class="grid gap-1 text-sm"><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#sss">Sık sorulan sorular</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">Hız testi</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">Online işlemler</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">BTK onay</a></li></ul></div>
+      <div><h3 class="mb-3 text-md text-white">İletişim</h3><ul class="grid gap-1 text-sm"><li><a class="inline-flex min-h-[44px] items-center break-all hover:text-[#ffb25e]" href="mailto:info@yalintelekom.com.tr">info@yalintelekom.com.tr</a></li><li class="py-2">Harman Mah. Şehit İhsan Öztoklu Cad. No: 62 İç Kapı No: 1, Doğanhisar / Konya 42930</li></ul></div>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm">
+      <span>© 2026 Yalın Telekom</span>
+      <span class="flex flex-wrap gap-x-5"><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">KVKK aydınlatma metni</a><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">Gizlilik politikası</a><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">Çerez politikası</a><a class="inline-flex min-h-[44px] items-center hover:text-[#ffb25e]" href="#">Hizmet sözleşmesi</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ÇEREZ (CSS ile kapanır) -->
+<input type="checkbox" id="cerez" aria-label="Çerez kutusunu kapat" />
+<div class="cerez-kutu fixed bottom-3 left-3 right-3 z-50 max-w-[380px] rounded-2xl bg-white p-4 text-sm text-[#14193d] shadow-[0_10px_40px_rgba(0,0,0,.35)]" role="region" aria-label="Çerez bildirimi">
+  <p class="font-bold">Çerez bildirimi</p>
+  <p class="mt-1 text-[#5a5d79]">Siteyi geliştirmek için çerez kullanıyoruz. <a href="#" class="font-bold text-[#252963] underline">Çerez politikası</a></p>
+  <div class="mt-3 flex gap-2"><label for="cerez" class="btn btn-koyu flex-1 cursor-pointer">Kabul Et</label><label for="cerez" class="btn btn-cizgi flex-1 cursor-pointer">Reddet</label></div>
+</div>
+</body>
+</html>
